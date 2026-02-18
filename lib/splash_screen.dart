@@ -12,6 +12,8 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+  late Animation<double> _opacityAnimation;
+  late Animation<double> _gradientShiftAnimation;
   List<Particle> particles = [];
 
   @override
@@ -22,6 +24,22 @@ class _SplashScreenState extends State<SplashScreen>
     _controller =
         AnimationController(vsync: this, duration: const Duration(seconds: 20))
           ..repeat();
+
+    // Opacity animation for watermark shine effect
+    _opacityAnimation = Tween<double>(begin: 0.4, end: 0.9).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeInOutSine,
+      ),
+    );
+
+    // Gradient shift animation for professional shine effect
+    _gradientShiftAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.linear,
+      ),
+    );
 
     // Generate particles
     for (int i = 0; i < 40; i++) {
@@ -43,11 +61,22 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    // Get screen size for responsive scaling
+    final Size screenSize = MediaQuery.of(context).size;
+    final double screenWidth = screenSize.width;
+    final double screenHeight = screenSize.height;
+    
+    // Calculate responsive sizes based on screen dimensions
+    final double logoSize = screenWidth * 0.25; // 25% of screen width
+    final double titleFontSize = screenWidth * 0.08; // 8% of screen width
+    final double subtitleFontSize = screenWidth * 0.04; // 4% of screen width
+    final double watermarkFontSize = screenWidth * 0.1; // 10% of screen width
+
     return Scaffold(
       backgroundColor: const Color(0xFF1565C0), // Deep Blue
       body: Stack(
         children: [
-          // Animated Particles
+          // Animated Particles (background)
           AnimatedBuilder(
             animation: _controller,
             builder: (context, child) {
@@ -58,67 +87,151 @@ class _SplashScreenState extends State<SplashScreen>
             },
           ),
 
-          // Main Content
+          // Diagonal Watermark with Professional Shining Effect
+          Center(
+            child: AnimatedBuilder(
+              animation: _controller,
+              builder: (context, child) {
+                return Transform.rotate(
+                  angle: -45 * pi / 180, // -45 degrees diagonal
+                  child: Opacity(
+                    opacity: _opacityAnimation.value,
+                    child: ShaderMask(
+                      shaderCallback: (bounds) {
+                        // Create a moving gradient for shine effect
+                        return LinearGradient(
+                          begin: Alignment(-1.0 + _gradientShiftAnimation.value * 2, -1.0),
+                          end: Alignment(1.0, 1.0),
+                          colors: const [
+                            Color(0xFFFFD700), // Gold
+                            Color(0xFFFFA500), // Orange
+                            Color(0xFFFF4500), // Orange Red
+                            Color(0xFFFF69B4), // Hot Pink
+                            Color(0xFFFFD700), // Gold
+                          ],
+                          stops: const [0.0, 0.3, 0.6, 0.9, 1.0],
+                        ).createShader(
+                          Rect.fromLTWH(0, 0, bounds.width, bounds.height),
+                        );
+                      },
+                      child: Text(
+                        "PANASS ZAN ACADEMY",
+                        style: TextStyle(
+                          color: Colors.white, // Base color (will be masked by gradient)
+                          fontSize: watermarkFontSize,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 4,
+                          shadows: [
+                            Shadow(
+                              color: Colors.white.withOpacity(0.8),
+                              blurRadius: 15,
+                              offset: const Offset(0, 0),
+                            ),
+                            Shadow(
+                              color: Colors.amber.withOpacity(0.5),
+                              blurRadius: 25,
+                              offset: const Offset(0, 0),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          // Main Content (foreground)
           Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Logo
-                Image.asset(
-                  'assets/elimunotes.png',
-                  width: 120,
-                  height: 120,
-                ),
-
-                const SizedBox(height: 20),
-
-                // Title
-                const Text(
-                  "Elimu Notes",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
+                // Logo with subtle glow
+                Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.white.withOpacity(0.3),
+                        blurRadius: 20,
+                        spreadRadius: 5,
+                      ),
+                    ],
+                  ),
+                  child: Image.asset(
+                    'assets/elimunotes.png',
+                    width: logoSize,
+                    height: logoSize,
                   ),
                 ),
 
-                const SizedBox(height: 8),
+                SizedBox(height: screenHeight * 0.02), // 2% of screen height
+
+                // Title with subtle shine
+                ShaderMask(
+                  shaderCallback: (bounds) {
+                    return LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Colors.white,
+                        Colors.white.withOpacity(0.8),
+                        Colors.amber.shade100,
+                      ],
+                    ).createShader(bounds);
+                  },
+                  child: Text(
+                    "Elimu Notes",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: titleFontSize,
+                      fontWeight: FontWeight.bold,
+                      shadows: [
+                        Shadow(
+                          color: Colors.amber.withOpacity(0.3),
+                          blurRadius: 10,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: screenHeight * 0.01), // 1% of screen height
 
                 // Horizontal Line
                 Container(
-                  width: 150,
+                  width: screenWidth * 0.3, // 30% of screen width
                   height: 2,
-                  color: Colors.white,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.white.withOpacity(0.3),
+                        Colors.white,
+                        Colors.white.withOpacity(0.3),
+                      ],
+                    ),
+                  ),
                 ),
 
-                const SizedBox(height: 8),
+                SizedBox(height: screenHeight * 0.01), // 1% of screen height
 
                 // Subtitle
-                const Text(
+                Text(
                   "Jifunze Popote Ulipo",
                   style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 16,
+                    fontSize: subtitleFontSize,
+                    letterSpacing: 1.2,
+                    shadows: [
+                      Shadow(
+                        color: Colors.amber.withOpacity(0.2),
+                        blurRadius: 8,
+                      ),
+                    ],
                   ),
                 ),
               ],
-            ),
-          ),
-
-          // Watermark
-          Positioned(
-            bottom: 20,
-            left: 0,
-            right: 0,
-            child: const Center(
-              child: Text(
-                "PANASS ZAN ACADEMY",
-                style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 14,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
             ),
           ),
         ],

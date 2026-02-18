@@ -16,6 +16,7 @@ class ElimuNotesApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: Colors.blue,
         scaffoldBackgroundColor: Colors.white,
+        fontFamily: 'Roboto', 
       ),
       home: const SplashScreen(),
     );
