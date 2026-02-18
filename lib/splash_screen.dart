@@ -112,7 +112,7 @@ class _SplashScreenState extends State<SplashScreen>
             right: 0,
             child: const Center(
               child: Text(
-                "Panass Zan Elimu",
+                "PANASS ZAN ACADEMY",
                 style: TextStyle(
                   color: Colors.white54,
                   fontSize: 14,
