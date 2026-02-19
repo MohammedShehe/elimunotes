@@ -70,7 +70,8 @@ class _SplashScreenState extends State<SplashScreen>
     final double logoSize = screenWidth * 0.25; // 25% of screen width
     final double titleFontSize = screenWidth * 0.08; // 8% of screen width
     final double subtitleFontSize = screenWidth * 0.04; // 4% of screen width
-    final double watermarkFontSize = screenWidth * 0.1; // 10% of screen width
+    // Reduced watermark font size to ensure it fits on one line
+    final double watermarkFontSize = screenWidth * 0.06; // 6% of screen width
 
     return Scaffold(
       backgroundColor: const Color(0xFF1565C0), // Deep Blue
@@ -93,7 +94,7 @@ class _SplashScreenState extends State<SplashScreen>
               animation: _controller,
               builder: (context, child) {
                 return Transform.rotate(
-                  angle: -45 * pi / 180, // -45 degrees diagonal
+                  angle: -30 * pi / 180, // Reduced angle from -45 to -30 degrees for better fit
                   child: Opacity(
                     opacity: _opacityAnimation.value,
                     child: ShaderMask(
@@ -114,27 +115,32 @@ class _SplashScreenState extends State<SplashScreen>
                           Rect.fromLTWH(0, 0, bounds.width, bounds.height),
                         );
                       },
-                      child: Text(
-                        "PANASS ZAN ACADEMY",
-                        style: TextStyle(
-                          color: Colors.white, // Base color (will be masked by gradient)
-                          fontSize: watermarkFontSize,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 4,
-                          shadows: [
-                            Shadow(
-                              color: Colors.white.withOpacity(0.8),
-                              blurRadius: 15,
-                              offset: const Offset(0, 0),
-                            ),
-                            Shadow(
-                              color: Colors.amber.withOpacity(0.5),
-                              blurRadius: 25,
-                              offset: const Offset(0, 0),
-                            ),
-                          ],
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          "PANASS ZAN ACADEMY",
+                          style: TextStyle(
+                            color: Colors.white, // Base color (will be masked by gradient)
+                            fontSize: watermarkFontSize,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 2, // Reduced letter spacing
+                            shadows: [
+                              Shadow(
+                                color: Colors.white.withOpacity(0.8),
+                                blurRadius: 15,
+                                offset: const Offset(0, 0),
+                              ),
+                              Shadow(
+                                color: Colors.amber.withOpacity(0.5),
+                                blurRadius: 25,
+                                offset: const Offset(0, 0),
+                              ),
+                            ],
+                          ),
+                          textAlign: TextAlign.center,
+                          maxLines: 1, // Force single line
+                          overflow: TextOverflow.visible, // Allow text to be visible
                         ),
-                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
