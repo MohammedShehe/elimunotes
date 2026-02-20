@@ -222,20 +222,65 @@ class _SplashScreenState extends State<SplashScreen>
 
                 SizedBox(height: screenHeight * 0.01), // 1% of screen height
 
-                // Subtitle
-                Text(
-                  "Jifunze Popote Ulipo",
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: subtitleFontSize,
-                    letterSpacing: 1.2,
-                    shadows: [
-                      Shadow(
-                        color: Colors.amber.withOpacity(0.2),
-                        blurRadius: 8,
+                // Subtitle Section (Three Lines)
+                Column(
+                  children: [
+                    Text(
+                      "Jifunze Popote Ulipo",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: subtitleFontSize,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 1.2,
+                        shadows: [
+                          Shadow(
+                            color: Colors.amber.withOpacity(0.2),
+                            blurRadius: 8,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+
+                    SizedBox(height: screenHeight * 0.008),
+
+                    // KUPITIA (Highlighted Middle Line)
+                    Text(
+                      "KUPITIA",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.amberAccent,
+                        fontSize: subtitleFontSize * 0.85,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 3,
+                        shadows: [
+                          Shadow(
+                            color: Colors.amber.withOpacity(0.4),
+                            blurRadius: 10,
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    SizedBox(height: screenHeight * 0.005),
+
+                    Text(
+                      "Panass Zan Academy",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.85),
+                        fontSize: subtitleFontSize * 0.95,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: 1,
+                        shadows: [
+                          Shadow(
+                            color: Colors.amber.withOpacity(0.15),
+                            blurRadius: 6,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
