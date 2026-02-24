@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'language_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -311,18 +312,10 @@ class WelcomeScreen extends StatelessWidget {
                     child: InkWell(
                       borderRadius: BorderRadius.circular(30),
                       onTap: () {
-                        // TODO: Navigate to main app screen
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              "Navigating to main app...",
-                              style: TextStyle(
-                                fontSize: smallFontSize,
-                              ),
-                            ),
-                            backgroundColor: const Color(0xFF006400), // Dark Green
-                            duration: const Duration(seconds: 2),
-                          ),
+                        // Navigate to Language Selection Screen
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const LanguageScreen()),
                         );
                       },
                       child: Center(
