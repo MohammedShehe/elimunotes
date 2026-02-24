@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'welcome_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -46,10 +47,12 @@ class _SplashScreenState extends State<SplashScreen>
       particles.add(Particle());
     }
 
-    // Optional: Navigate after 4 seconds
+    // Navigate after 4 seconds
     Timer(const Duration(seconds: 4), () {
-      // TODO: Navigate to Home Screen
-      // Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => HomePage()));
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const WelcomeScreen()),
+      );
     });
   }
 
